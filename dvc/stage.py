@@ -214,13 +214,11 @@ class Stage(object):
             yaml.safe_dump(self.dumpd(), fd, default_flow_style=False)
 
     def save(self):
-        for dep in self.deps:
-            dep.save()
-
+        """TODO: Implement this function"""
         for out in self.outs:
             out.save()
-            if out.use_cache and out.path_info['scheme'] == 'local':
-                self.project.scm.ignore(out.path)
+    
+        self.dump()
 
     def run(self):
         if not self.is_data_source:

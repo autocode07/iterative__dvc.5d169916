@@ -70,17 +70,20 @@ class Logger(object):
 
     @staticmethod
     def parse_exc(exc, tb=None):
-        str_tb = tb if tb else None
-        str_exc = ': {}'.format(str(exc)) if exc else ""
-
-        if exc and hasattr(exc, 'cause') and exc.cause:
-            cause_tb = exc.cause_tb if hasattr(exc, 'cause_tb') else None
-            cause_str_exc, cause_str_tb = Logger.parse_exc(exc.cause, cause_tb)
-
-            str_tb = cause_str_tb
-            str_exc = '{}{}'.format(str_exc, cause_str_exc)
-
-        return (str_exc, str_tb)
+        """TODO: Implement this function"""
+        if exc is None:
+            return '', ''
+    
+        # Format the exception as a brief string
+        str_exc = ': {}'.format(str(exc))
+    
+        # Format the traceback if provided
+        if tb is not None:
+            str_tb = ''.join(traceback.format_exception(type(exc), exc, tb))
+        else:
+            str_tb = ''
+    
+        return str_exc, str_tb
 
     @staticmethod
     def error(msg, exc=None):
