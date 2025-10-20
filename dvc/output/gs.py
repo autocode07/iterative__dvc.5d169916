@@ -2,7 +2,7 @@ from dvc.dependency.gs import DependencyGS
 from dvc.exceptions import DvcException
 
 
-class OutputGS(DependencyGS):
+class OutputGS():
     PARAM_CACHE = 'cache'
 
     def __init__(self, stage, path, info=None, cache=True):
